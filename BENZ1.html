@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercedes-Benz Configurator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+    background-color: #0a0a0a;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 0;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+nav a {
+    color: #cccccc;
+    text-decoration: none;
+    margin-left: 30px;
+    font-size: 14px;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #ffffff;
+}
+
+main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70vh;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-text h1 {
+    font-size: 56px;
+    margin-bottom: 20px;
+    font-weight: 300;
+    line-height: 1.1;
+}
+
+.hero-text p {
+    color: #888888;
+    margin-bottom: 40px;
+    font-size: 18px;
+}
+
+.controls {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.control-group label {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #888;
+}
+
+#car-select {
+    padding: 10px;
+    background: #1a1a1a;
+    color: #fff;
+    border: 1px solid #333;
+    outline: none;
+}
+
+#color-picker {
+    width: 60px;
+    height: 40px;
+    border: none;
+    cursor: pointer;
+    background: none;
+}
+
+.cta-btn {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+    padding: 15px 40px;
+    font-size: 14px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cta-btn:hover {
+    background: #ffffff;
+    color: #0a0a0a;
+}
+
+.car-display {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.car-icon {
+    font-size: 150px;
+    transition: color 0.5s ease, transform 0.3s ease;
+    animation: float 3s ease-in-out infinite;
+}
+
+.shadow {
+    width: 200px;
+    height: 15px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+    margin-top: 20px;
+    filter: blur(10px);
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@media (max-width: 768px) {
+    main {
+        flex-direction: column;
+        text-align: center;
+        height: auto;
+    }
+    .hero-text h1 { font-size: 36px; }
+    .controls { flex-direction: column; align-items: center; }
+    .car-icon { font-size: 100px; }
+}
+
+</style>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">MERCEDES-BENZ</div>
+            <nav>
+                <a href="#">Models</a>
+                <a href="#">Configurator</a>
+                <a href="#">About</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="hero-text">
+                <h1>The Art of Driving</h1>
+                <p>Customize your luxury experience below.</p>
+                
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="car-select">Select Model:</label>
+                        <select id="car-select">
+                            <option value="s-class">S-Class Sedan</option>
+                            <option value="g-wagon">G-Class SUV</option>
+                            <option value="amg-gt">AMG GT Coupe</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="color-picker">Exterior Paint:</label>
+                        <input type="color" id="color-picker" value="#000000">
+                    </div>
+                </div>
+
+                <button id="book-btn" class="cta-btn">Reserve Now</button>
+            </div>
+
+            <div class="car-display">
+                <!-- Dynamic Graphic that changes color with JS -->
+                <div id="car-silhouette" class="car-icon">🏎️</div>
+                <div class="shadow"></div>
+            </div>
+        </main>
+    </div>
+    <script type="text/javascript">
+        document.addEventListener('DOMContentLoaded', () => {
+    const colorPicker = document.getElementById('color-picker');
+    const carSelect = document.getElementById('car-select');
+    const carSilhouette = document.getElementById('car-silhouette');
+    const bookBtn = document.getElementById('book-btn');
+
+    // Change vehicle silhouette based on model selection
+    carSelect.addEventListener('change', (e) => {
+        const selectedModel = e.target.value;
+        
+        switch(selectedModel) {
+            case 's-class':
+                carSilhouette.textContent = '🚘';
+                break;
+            case 'g-wagon':
+                carSilhouette.textContent = '🚙';
+                break;
+            case 'amg-gt':
+                carSilhouette.textContent = '🏎️';
+                break;
+        }
+    });
+
+    // Change the color of the car (glow/shadow effect) when color is picked
+    colorPicker.addEventListener('input', (e) => {
+        const selectedColor = e.target.value;
+        carSilhouette.style.color = selectedColor;
+    });
+
+    // Interactive button action
+    bookBtn.addEventListener('click', () => {
+        const model = carSelect.options[carSelect.selectedIndex].text;
+        const color = colorPicker.value;
+        
+        alert(`Request to reserve the ${model} in color code ${color} sent to the showroom! A representative will contact you shortly.`);
+    });
+});
+
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
